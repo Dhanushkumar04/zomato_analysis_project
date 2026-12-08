@@ -1,4 +1,4 @@
-![Zomato Logo](https://github.com/Dhanushkumar04/zomato_analysis_project/blob/main/zomato-logo.png)
+![Zomato Logo](https://github.com/Dhanushkumar04/zomato_analysis_project/blob/main/Zomato_Logo.webp)
 
 # Zomato Data Analysis Using Python
 
