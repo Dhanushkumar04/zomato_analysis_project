@@ -146,13 +146,13 @@ The project includes:
 **1. Clone the repository**
 
 ```bash
-git clone 
+git clone https://github.com/Dhanushkumar04/zomato_analysis_project.git
 ```
 
 **2. Navigate to the project directory**
 
 ```bash
-cd Zomato-Data-Analysis https://github.com/Dhanushkumar04/zomato_analysis_project.git
+cd Zomato-Data-Analysis
 ```
 
 **3. Install the required libraries**
