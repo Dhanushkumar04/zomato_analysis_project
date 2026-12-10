@@ -2,186 +2,204 @@
 
 # Zomato Data Analysis Using Python
 
+<p align="center">
+  <img src="images/zomato-logo.png" alt="Zomato Logo" width="250"/>
+</p>
+
+<h1 align="center">Zomato Data Analysis Project</h1>
+
+<p align="center">
+  <b>Exploratory Data Analysis using Python</b>
+</p>
+
 ## Project Overview
 
-This project focuses on analyzing Zomato restaurant data using Python to understand restaurant categories, customer preferences, ratings, voting patterns, approximate spending, and online ordering trends.
+This project focuses on performing Exploratory Data Analysis (EDA) on a Zomato restaurant dataset using Python. The objective is to understand restaurant categories, customer votes, ratings, approximate cost for two people, table-booking availability, and online-ordering patterns.
 
-The analysis uses Python libraries for data handling and visualization to explore restaurant information and identify meaningful patterns from the dataset.
+The project uses Python libraries such as Pandas, Matplotlib, and Seaborn to clean, analyze, summarize, and visualize the dataset. It also explores ten business questions to identify useful patterns and insights from the available restaurant records.
 
 ## Project Objectives
 
-- Analyze the distribution of different restaurant types.
-- Understand customer engagement through restaurant votes.
-- Explore restaurant rating distributions.
-- Examine approximate spending for two people.
-- Compare restaurant ratings based on online and offline ordering.
-- Understand online ordering patterns across restaurant categories.
-- Visualize findings using charts and plots.
+- Understand the structure and characteristics of the dataset.
+- Inspect data types and summary statistics.
+- Convert restaurant ratings into numeric values.
+- Rename columns for easier analysis.
+- Check for missing values and duplicate records.
+- Analyze restaurant categories, votes, and ratings.
+- Compare average ratings and approximate costs across restaurant types.
+- Examine table-booking and online-ordering availability.
+- Answer ten analytical questions using Python and visualizations.
 
-## Dataset Description
+## Dataset Overview
 
-The project uses a Zomato restaurant dataset containing **148 records and 7 columns**.
+The dataset contains **148 restaurant records and 7 columns**.
 
 | Column | Description |
 |---|---|
 | `name` | Restaurant name |
-| `online_order` | Indicates whether online ordering is available |
-| `book_table` | Indicates whether table booking is available |
+| `online_order` | Online ordering availability |
+| `book_table` | Table booking availability |
 | `rate` | Restaurant rating |
 | `votes` | Number of customer votes |
 | `approx_cost(for two people)` | Approximate cost for two people |
 | `listed_in(type)` | Restaurant category |
 
-## Tools & Technologies
+## Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Python | Data analysis |
-| Pandas | Data loading and manipulation |
-| NumPy | Imported for numerical operations |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical data visualization |
-| Jupyter Notebook | Interactive analysis environment |
-
-## Project Workflow
-
-### 1. Importing Libraries
-
-Imported the required Python libraries:
-
+- Python
+- Jupyter Notebook
 - Pandas
 - NumPy
 - Matplotlib
 - Seaborn
 
-### 2. Data Loading and Exploration
+## Project Workflow
 
-- Loaded the Zomato CSV dataset using Pandas.
-- Created a DataFrame for analysis.
-- Examined the dataset using `head()`, `info()`, and DataFrame display.
-- Identified the available columns, data types, and record count.
+### 1. Importing Libraries and Loading Dataset
 
-### 3. Data Preprocessing
+Imported the required Python libraries and loaded the Zomato CSV dataset into a Pandas DataFrame.
 
-The restaurant rating column initially contained values in a format such as `4.1/5`.
+### 2. Data Inspection
 
-- Created a custom function named `handleRate()`.
-- Extracted the rating value before the `/` separator.
-- Converted the extracted value into a floating-point number.
-- Applied the function to the `rate` column.
+- Displayed the dataset records.
+- Checked the dataset dimensions.
+- Inspected column names and data types.
+- Examined the dataset information.
 
-This made the rating column suitable for numerical analysis and visualization.
+### 3. Data Cleaning and Preparation
 
-### 4. Exploratory Data Analysis (EDA)
+- Converted restaurant ratings from text format (e.g., `4.1/5`) into numeric values.
+- Renamed the approximate cost column to `approx_cost`.
+- Checked for missing values.
+- Checked for duplicate records.
 
-Performed exploratory analysis to understand different aspects of restaurant performance and customer preferences.
+**Data quality results:**
+- Total records: 148
+- Total columns: 7
+- Missing values: 0
+- Duplicate records: 0
 
-**A. Restaurant Type Analysis**
+### 4. Exploratory Data Analysis
 
-Used a Seaborn count plot to visualize the distribution of restaurants across different categories.
+Performed analysis using Pandas aggregations, Matplotlib charts, Seaborn visualizations, and pivot tables.
 
-**B. Customer Votes Analysis**
+## Business Questions and Analysis
 
-Grouped restaurant records by category and calculated the total number of votes for each restaurant type. Visualized the results using a Matplotlib line plot.
+The project addresses the following ten questions:
 
-**C. Rating Distribution Analysis**
+**1. How many customer votes has each restaurant type received?**
 
-Used a histogram to examine how restaurant ratings are distributed across the dataset.
+Grouped restaurant categories and calculated the total customer votes for each category.
 
-**D. Approximate Cost Analysis**
+**2. How many restaurants offer table booking?**
 
-Used a count plot to explore the frequency distribution of approximate spending for two people.
+Analyzed table-booking availability using value counts and a pie chart.
 
-**E. Online vs Offline Ordering Analysis**
+**3. Which five restaurants have the highest number of votes?**
 
-Used a box plot to compare restaurant ratings based on online ordering availability.
+Identified the top five records based on customer votes and visualized them using a horizontal bar chart.
 
-**F. Online Ordering by Restaurant Type**
+**4. Is there a relationship between restaurant ratings and customer votes?**
 
-Created a pivot table using restaurant category and online ordering availability. Visualized the distribution using a Seaborn heatmap.
+Used a scatter plot to explore the relationship between restaurant ratings and customer votes.
 
-## Key Findings
+**5. What is the average rating for each restaurant type?**
 
-Based on the analysis performed:
+Calculated and compared the average ratings across restaurant categories.
 
-- Dining restaurants account for the majority of restaurant records.
-- Dining restaurants received the highest total number of customer votes.
-- Most restaurant ratings fall within the 3.5–4.0 range.
-- Offline-ordering restaurants generally show lower ratings compared with online-ordering restaurants in the analyzed dataset.
-- Dining restaurants primarily have offline ordering, whereas cafes show a greater presence of online ordering.
+**6. Which restaurant type is most common in the dataset?**
 
-## Python Concepts Applied
+Used a count plot to identify the most frequently occurring restaurant category.
 
-- Data loading using `pd.read_csv()`
-- DataFrame creation and exploration
-- Custom Python functions
-- String manipulation and type conversion
-- Pandas `groupby()`
-- Pandas `pivot_table()`
-- Matplotlib plots
-- Seaborn count plots
-- Histograms
-- Box plots
-- Heatmaps
+**7. What ratings do restaurants most commonly receive?**
 
-## Project Structure
+Analyzed the distribution of restaurant ratings using a histogram.
 
-```text
-Zomato-Data-Analysis/
-│
-├── Zomato data.csv
-├── zomato_analysis.ipynb
-└── README.md
-```
+**8. Which restaurant type has the highest average cost for two people?**
+
+Compared average approximate costs across restaurant categories.
+
+**9. Do restaurants offering online ordering have higher ratings?**
+
+Used a box plot to compare rating distributions for restaurants with and without online ordering.
+
+**10. Which restaurant types have more records without online ordering?**
+
+Created a pivot table and heatmap to compare online-ordering availability across restaurant categories.
+
+## Key Insights
+
+- Dining is the most common restaurant category, representing approximately **74.3%** of the dataset.
+- Dining restaurants received the highest total customer votes, with **20,363 votes**.
+- Only **8 restaurants (5.4%)** offer table booking.
+- Empire Restaurant recorded the highest number of votes, with **4,884 votes**.
+- The 'other' category recorded the highest average rating, approximately **3.91**.
+- The most frequently occurring rating is **3.8**, with an overall average rating of approximately **3.63**.
+- Buffet restaurants have the highest average approximate cost for two people, approximately **671.43**.
+- Dining restaurants have the highest number of records without online ordering, with **77 records**.
+
+## Visualizations
+
+The project includes:
+
+- Restaurant category distribution
+- Customer votes by restaurant category
+- Restaurant rating distribution
+- Approximate cost distribution
+- Online-ordering availability versus ratings
+- Table-booking availability
+- Top five restaurants by customer votes
+- Restaurant category and online-ordering heatmap
 
 ## How to Run the Project
 
-### Prerequisites
-
-- Python 3.x
-- Jupyter Notebook
-- Required Python libraries
-
-### 1. Clone the Repository
+**1. Clone the repository**
 
 ```bash
-git clone https://github.com/Dhanushkumar04/zomato_analysis_project.git
+git clone 
 ```
 
-### 2. Navigate to the Project Directory
+**2. Navigate to the project directory**
 
 ```bash
-cd zomato_analysis_project
+cd Zomato-Data-Analysis https://github.com/Dhanushkumar04/zomato_analysis_project.git
 ```
 
-### 3. Install Required Libraries
+**3. Install the required libraries**
 
 ```bash
-pip install pandas numpy matplotlib seaborn jupyter
+pip install pandas numpy matplotlib seaborn
 ```
 
-### 4. Launch Jupyter Notebook
+**4. Launch Jupyter Notebook**
 
 ```bash
 jupyter notebook
 ```
 
-### 5. Run the Notebook
+**5. Open and execute**
 
-Open `zomato_analysis.ipynb` and execute the cells sequentially.
+Open `zomato_analysis.ipynb` and execute the notebook cells sequentially.
 
-**Note:** Keep `Zomato data.csv` in the same directory as the notebook because the notebook loads the dataset using its filename.
+Make sure `Zomato data.csv` is available in the same working directory as the notebook.
+
+## Project Report
+
+A detailed PDF report explaining the complete project workflow, dataset overview, data preparation, all ten analytical questions, analysis methods, findings, and conclusion is included below.
+
+[View Zomato Data Analysis Project Report](Zomato_Data_Analysis_Project_Report.pdf)
 
 ## Conclusion
 
-This project provided hands-on experience in working with restaurant data using Python. Through data preprocessing, exploratory data analysis, and visualization, I explored restaurant categories, customer engagement, ratings, spending patterns, and online ordering preferences.
+This project demonstrates the application of Python for exploratory data analysis, data preparation, aggregation, and visualization. By investigating ten business questions, the analysis identifies patterns in restaurant categories, customer votes, ratings, cost, table-booking availability, and online ordering.
 
-The project strengthened my understanding of Pandas, data manipulation, and visualization techniques while demonstrating how exploratory data analysis can help identify useful patterns from real-world datasets.
+The findings describe the 148 records available in the supplied dataset and should not be generalized to all Zomato restaurants.
 
-## Author
+---
 
-**Dhanush Kumar**
+**Author:** Dhanush Kumar S
 
-Data Analytics | Python | SQL | Power BI
+**Domain:** Data Analytics | Exploratory Data Analysis
 
+**Tools:** Python | Pandas | Matplotlib | Seaborn | Jupyter Notebook
 
